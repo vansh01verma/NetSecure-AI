@@ -13,7 +13,7 @@ class AnalyzeRequest(BaseModel):
     ports: list[int] = Field(default_factory=lambda: DEFAULT_PORTS, max_length=20)
 
 class ChatRequest(BaseModel):
-    message: str
+    message: str = Field(min_length=1, max_length=2000)
 
 class ReportRequest(BaseModel):
     target: str
